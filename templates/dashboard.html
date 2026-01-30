@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DealPulse Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50">
+
+    <header class="bg-slate-900 text-white px-4 py-6">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">DealPulse</h1>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-widest">M&A Intelligence Dashboard</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <span class="text-sm font-medium text-slate-300">Market Indices: <span class="text-emerald-400">S&P 500 +0.45%</span></span>
+                <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700">
+                    <span class="text-xs font-bold text-blue-400">JD</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Latest Deals</h2>
+                <p class="text-slate-500 mt-1">Live transaction tracking and analytics</p>
+            </div>
+            <div class="text-sm font-medium text-slate-500">
+                Showing {{ deals|length }} latest transactions
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            {% for deal in deals %}
+            <div class="group bg-white rounded-2xl border border-slate-200 p-6 flex flex-col md:flex-row md:items-center justify-between transition-all duration-300 hover:shadow-xl hover:border-blue-200 cursor-pointer">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">
+                            {{ deal.date }}
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-widest 
+                            {% if deal.status == 'Confirmed' %} bg-emerald-50 text-emerald-600 border-emerald-200
+                            {% elif deal.status == 'Rumor' %} bg-amber-50 text-amber-600 border-amber-200
+                            {% else %} bg-slate-50 text-slate-600 border-slate-200 {% endif %}">
+                            {{ deal.status }}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">
+                        {{ deal.title }}
+                    </h3>
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <span class="font-semibold text-slate-400 uppercase text-[10px]">Acquirer:</span>
+                            <span class="font-medium">{{ deal.acquirer }}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-slate-600">
+                            <span class="font-semibold text-slate-400 uppercase text-[10px]">Target:</span>
+                            <span class="font-medium">{{ deal.target }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 md:mt-0 flex flex-col items-end gap-2 md:pl-12 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0">
+                    <div class="text-2xl font-black text-slate-900">{{ deal.value }}</div>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Est. Value</div>
+                    <div class="text-blue-600 font-bold text-sm flex items-center gap-1">
+                        View Details
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% if deals|length == 0 %}
+            <div class="text-center py-20 bg-white rounded-2xl border border-dashed border-slate-200">
+                <p class="text-slate-400">No active deals found.</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12 px-4 mt-12">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-slate-500 text-sm">
+            <div>
+                <h4 class="font-bold text-slate-900 mb-4 uppercase tracking-widest text-xs">M&A DealPulse</h4>
+                <p class="leading-relaxed">Transaction tracking for analysts.</p>
+            </div>
+            <div>
+                <p>© 2024 DealPulse Intelligence Group.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
